@@ -1,0 +1,23 @@
+/* src/pages/Home.css */
+
+.hero-banner {
+  background: linear-gradient(to right, #4b6cb7, #182848);
+  color: white;
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.brand-name {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.tagline {
+  font-size: 1.5rem;
+  color: #f0f0f0;
+}

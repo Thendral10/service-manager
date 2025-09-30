@@ -1,0 +1,66 @@
+/* src/components/Header.css */
+
+.header {
+  width: 100%;
+  background-color: #222;
+  color: white;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  header h2 {
+    font-size: 1.4rem; /* smaller logo title on tablet/mobile */
+  }
+
+  header nav a {
+    font-size: 0.9rem; /* smaller nav links */
+  }
+}
+
+@media (max-width: 480px) {
+  header h2 {
+    font-size: 14px; /* extra small on mobile */
+  }
+
+  header nav a {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  header h2 {
+    font-size: 10px;
+}
+}
