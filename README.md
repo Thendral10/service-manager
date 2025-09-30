@@ -10,7 +10,7 @@
 ### 1. Setup & Run Instructions
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/service-manager.git
+   git clone https://github.com/Thendral10/service-manager.git
 Navigate to the project folder:
 
 bash
@@ -129,8 +129,4 @@ Copy code
 - reCAPTCHA notes   
 - Deliverables (GitHub / Vercel / SQL dump if WP) 
 
- Next Step: Once you deploy to **Vercel**, you only need to:  
-1. Add your **GitHub repo link** in README under "Deliverables".  
-2. Add your **live demo URL (Vercel link)**.  
-
-Would you like me to also give you the **vercel.json config file** with security headers included, so when you deploy, it automatically applies them?
+ 
