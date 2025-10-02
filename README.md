@@ -1,241 +1,223 @@
- Service Manager – Services & Blog Portal
-Project Overview
+# Service Manager – Services & Blog Portal
 
-Service Manager is a demo project developed for HIPSTERSG INDIA PVT. LTD.
-It showcases:
+## Project Overview
+
+Service Manager is a demo project developed for **HIPSTERSG INDIA PVT. LTD.** It showcases:
 
 - Services (via WordPress Custom Post Type)
-
 - Blog Posts (via WordPress Posts API)
-
 - Contact Page (with mock form + reCAPTCHA placeholder)
 
 The project demonstrates:
 
-React fundamentals & modular components
+- React fundamentals & modular components
+- WordPress as a Headless CMS
+- REST API integration
+- Clean, extensible structure for future production deployment
 
-WordPress as a Headless CMS
-
-REST API integration
-
-Clean, extensible structure for future production deployment
+---
 
 ## Deliverables
-## Frontend (React + Vite)
 
-Built with React + React Router.
+### Frontend (React + Vite)
 
-Uses REST API fetch from WordPress backend.
+- Built with React + React Router.
+- Uses REST API fetch from WordPress backend.
+- Responsive layout (Services, Blogs, Contact pages).
+- Hosted on **Vercel**.
 
-Responsive layout (Services, Blogs, Contact pages).
+**Folder:** `/react-frontend`  
+**Live Demo:** [https://service-manager-nine.vercel.app](https://service-manager-nine.vercel.app)  
+**GitHub Repo:** [https://github.com/Thendral10/service-manager.git](https://github.com/Thendral10/service-manager.git)  
 
-Hosted on Vercel .
-
-## Folder: /react-frontend
- Live Demo: https://service-manager-nine.vercel.app/  
-
- GitHub Repo: https://github.com/Thendral10/service-manager.git  
+---
 
 ## Backend (WordPress – Headless CMS)
 
-WordPress installed locally at: http://localhost/service-manager
+WordPress installed locally at: `http://localhost/service-manager`  
 
 ### Setup Instructions
-1. Install WordPress locally ( / XAMPP /.).
-2. Import the provided SQL dump file (`services.sql`) into your local WordPress database.
-3. After import, create your own WordPress admin account during setup (default credentials are not included for security).
 
-Custom Post Type (CPT): Services (via CPT UI plugin).
+1. **Install XAMPP**  
+   - Make sure **Apache** and **MySQL** are running.
 
-Extra fields (Price, Category) → managed with ACF plugin.
+2. **Prepare WordPress folder**  
+   - Place the WordPress files in your local server directory (`htdocs` for XAMPP  sites folder).  
+   - **Rename the folder to `service-manager`** (this matches the React project configuration).
 
-Blog posts → default WordPress Posts with featured images.
+3. **Create Database**  
+   - Open phpMyAdmin (`http://localhost/phpmyadmin`) or LocalWP database manager.  
+   - Create a database named: `services`.
 
-## SQL dump included: services.sql (to replicate the DB).
+4. **Import SQL Dump**  
+   - Import the provided `services.sql` file into the `services` database.  
+   - This will populate the **Custom Post Types (services)** and **blog posts**.
 
-## REST API Endpoints used:
+5. **Configure WordPress**  
+   - Edit `wp-config.php` in the `service-manager` folder with these details:
+     ```php
+     define('DB_NAME', 'services');
+     define('DB_USER', 'root');        // Your MySQL username
+     define('DB_PASSWORD', '');        // Your MySQL password
+     define('DB_HOST', 'localhost');
+     define('WP_DEBUG', true);         // Optional: enable debugging
+     ```
+   - Save the file.
 
-Services → http://localhost/service-manager/wp-json/wp/v2/services?_embed
+6. **Access WordPress Admin**  
+   - URL: [http://localhost/service-manager/wp-admin](http://localhost/service-manager/wp-admin)  
+   - Login credentials for testing:
+     - **Username:** `servicemanager`
+     - **Password:** `Admin@123`  
+   > Note: You can change credentials if needed.
 
-Blogs → http://localhost/service-manager/wp-json/wp/v2/posts?_embed
+7. **Verify WordPress REST API**  
+   - Services: `http://localhost/service-manager/wp-json/wp/v2/services?_embed`  
+   - Blogs: `http://localhost/service-manager/wp-json/wp/v2/posts?_embed`  
+   - Single Blog: `http://localhost/service-manager/wp-json/wp/v2/posts/{id}?_embed`  
+   > Test in browser or Postman to ensure endpoints return data.
 
-Single Blog → http://localhost/service-manager/wp-json/wp/v2/posts/{id}?_embed
+8. **Run React App**  
+   - Ensure the API endpoints in your React project point to your local WordPress:
+     ```javascript
+     fetch('http://localhost/service-manager/wp-json/wp/v2/services?_embed');
+     fetch('http://localhost/service-manager/wp-json/wp/v2/posts?_embed');
+     fetch(`http://localhost/service-manager/wp-json/wp/v2/posts/${id}?_embed`);
+     ```
+   - Start the React app (`npm start` or `npm run dev`) and verify the services and blogs display correctly.  
+   > **Important:** WordPress backend must be running for services/blogs to display in React.
 
-## Setup & Run Instructions
-## Backend – WordPress Setup
+## Install dependencies and start the React app:
 
-Install WordPress (XAMPP / MAMP / LocalWP).
-
-Create DB: service_manager.
-
-Import wordpress_db.sql (see SQL export steps below).
-
-Place WordPress in /htdocs/service-manager.
-
-Configure wp-config.php with DB credentials.
-
-Install required plugins:
-
-CPT UI → for Services CPT.
-
-ACF → for Price & Category fields.
-
-Verify API endpoints in browser (see above).
-
-## SQL Export Steps (to recreate DB)
-
-If you want to create the wordpress_db.sql yourself instead of providing a file:
-
-Open phpMyAdmin or your preferred DB management tool.
-
-Select your WordPress database ( service).
-
-Click Export tab.
-
-Choose Export Method: Quick and Format: SQL.
-
-Click Go → It will download a .sql file containing your entire DB.
-
-This SQL file includes:
-
-WordPress core tables
-
-CPT services entries
-
-ACF fields (Price, Category)
-
-Blog posts
-
-Media uploads (note: media files are stored in /wp-content/uploads)
-
-To import:
-
-Create a new empty DB.
-
-Go to Import tab → select the .sql file → Click Go.
-
-Your WordPress site is now fully restored locally.
-
- Frontend – React Setup
-
-Clone repo:
-
-git clone https://github.com/Thendral10/service-manager.git 
-cd service-manager/
+  npm install
+  npm run dev
 
 
-## Install dependencies:
+  Open http://localhost:5173
+   and verify Services and Blog pages display data correctly.
 
-npm install
+Important: WordPress backend must be running for services/blogs to appear in React.
 
+### Custom Post Type (CPT)
 
-Run dev server:
+- **Services** created via **CPT UI** plugin.  
+- Extra fields (Price, Category) → managed with **ACF plugin**.  
+- Blog posts → default WordPress Posts with featured images.
 
-npm run dev
+---
 
+### SQL dump
 
-Open http://localhost:5173
+- Included: `services.sql` (to replicate the DB).  
 
- Ensure WordPress backend is running before testing React app.
+**SQL Export Steps (optional)**  
+
+If you want to create the `services.sql` yourself instead of using the provided file:
+
+1. Open phpMyAdmin or Adminer.  
+2. Select the WordPress database (`services`).  
+3. Click **Export** → Quick → SQL → Go.  
+4. Save the `.sql` file.  
+5. To import: create a new empty database → click **Import** → select `.sql` file → Go.  WordPress site restored locally.
+
+---
+
+## REST API Endpoints used
+
+| Type        | Endpoint                                                          |
+|------------|------------------------------------------------------------------|
+| Services    | http://localhost/service-manager/wp-json/wp/v2/services?_embed    |
+| Blogs       | http://localhost/service-manager/wp-json/wp/v2/posts?_embed      |
+| Single Blog | http://localhost/service-manager/wp-json/wp/v2/posts/{id}?_embed |
+
+---
 
 ## Architecture
 
-Frontend (React) → Fetches data from WordPress API.
-
-Backend (WordPress) → Headless CMS, only exposes REST API.
-
-Note: All service and blog images are fetched dynamically from the WordPress backend via the REST API; no local static images are required.
-
-## Data Fetching:
-
-Services: /wp-json/wp/v2/services
-
-Blogs: /wp-json/wp/v2/posts?_embed
-
-## Routing:
-
+- **Frontend (React):** Fetches data dynamically from WordPress REST API.  
+- **Backend (WordPress):** Headless CMS exposing only REST API endpoints.  
+- **Images:** All service/blog images are fetched via WordPress; no local static images are required.  
+- **Routing:**
 / → Homepage
-
 /services → Services Page
-
 /blog → Blog Listing
-
-/blog/:id → Blog Detail
-
+/blog/:id → Blog Details
 /contact → Contact Form
 
+yaml
+Copy code
+
+---
+
 ## Features
-Homepage
 
-Hero banner with brand name and tagline.
+### Homepage
 
-Navigation: Home, Services, Blog, Contact.
+- Hero banner with brand name and tagline.  
+- Navigation: Home, Services, Blog, Contact.
 
-Services Page
+### Services Page
 
-Displays services fetched from WordPress CPT services.
+- Displays services fetched from WordPress CPT services.  
+- Each card shows: Image, Title, Description, Price.  
+- Supports filtering/search (future enhancement: by category or price).
 
-Each card shows: Image, Title, Description, Price.
+### Blog Page
 
-Supports filtering/search (by category or price if implemented in future).
+- Displays blog posts from WordPress default posts.  
+- Each post shows: Featured image, Title, Excerpt, "Read More" link.  
+- Clicking "Read More" navigates to Blog Details page.  
+- Blog Details shows full content and featured image.
 
-Blog Page
+### Contact Page
 
-Displays blog posts from WordPress default posts.
+- Form fields: Name, Email, Message.  
+- Mock reCAPTCHA (stored in component state; no backend verification).  
+- Submitted data saved in local storage.  
+- Form clears inputs and resets reCAPTCHA on successful submission.  
+- Optionally displays saved submissions and allows clearing them.
 
-Each post shows: Featured image, Title, Excerpt, "Read More" link.
-
-Clicking "Read More" navigates to Blog Details page.
-
-Blog Details shows full content and featured image.
-
-Contact Page
-
-Form fields: Name, Email, Message.
-
-Mock reCAPTCHA: Stored in component state; no backend verification.
-
-Submitted data saved in local storage.
-
-Form clears inputs and resets reCAPTCHA on successful submission.
-
-Optionally displays saved submissions and allows clearing them.
+---
 
 ## Security Headers (for deployment)
+
 Content-Security-Policy: default-src 'self'; img-src 'self' data:;
 X-Frame-Options: DENY
 X-Content-Type-Options: nosniff
 
- CSP → Prevents untrusted scripts.
+yaml
+Copy code
 
- X-Frame-Options → Prevents clickjacking.
+- CSP → Prevents untrusted scripts.  
+- X-Frame-Options → Prevents clickjacking.  
+- X-Content-Type-Options → Prevents MIME sniffing.
 
- X-Content-Type-Options → Prevents MIME sniffing.
+---
 
-##  reCAPTCHA Notes
-- Current contact form includes a mock reCAPTCHA field for demo purposes.
-- Submitted form data is stored only in component state.
-- No backend verification or Google reCAPTCHA integration is required.
+## reCAPTCHA Notes
 
-Note: The contact form uses Google’s test reCAPTCHA key, which shows a demo warning. This is intentional for the demo. For production, replace with your own site/secret key from Google reCAPTCHA Admin.
+- Contact form uses **Google test key** for demo purposes.  
+- No backend verification required.  
+- Warning text ("This reCAPTCHA is for testing purposes only") is expected and does **not affect project requirement**.
 
+---
 
 ## Features Recap
 
- Services listing with filters (price, category).
+- Services listing with filters (price, category)  
+- Blog listing + Read More → Blog Details page  
+- Contact form with mock reCAPTCHA  
+- Modular React components  
 
- Blog listing + Read More → Blog Details page.
-
- Contact form with reCAPTCHA placeholder.
-
- Modular React components.
+---
 
 ## Author / Contact
-A. Thendral B.E  
-Web Developer
-Tel: +91 9597204778  
-Email: thendralofficial10@gmail.com
 
+**A. Thendral B.E**  
+Web Developer
+contact number: 9597204778
+mailid: thendralofficial10@gmail.com
+---
 
 ## License
 
