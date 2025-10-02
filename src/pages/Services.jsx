@@ -12,12 +12,27 @@ function Services() {
   const [maxPrice, setMaxPrice] = useState(5000);
 
   useEffect(() => {
-    fetch('/data/services.json')
+    fetch('http://localhost/service-manager/wp-json/wp/v2/services?_embed')
       .then(res => res.json())
       .then(data => {
-        setServices(data);
-        setFiltered(data);
-      });
+        const formatted = data.map(service => ({
+          id: service.id,
+          title: service.title.rendered,
+          // Remove <p> tags from content
+          description: service.content.rendered.replace(/<[^>]+>/g, ''),
+          price: service.acf?.price || 0,
+          category: service.acf?.category || '',
+          image:
+            service._embedded &&
+            service._embedded['wp:featuredmedia'] &&
+            service._embedded['wp:featuredmedia'][0].source_url
+              ? service._embedded['wp:featuredmedia'][0].source_url
+              : ''
+        }));
+        setServices(formatted);
+        setFiltered(formatted);
+      })
+      .catch(err => console.error('Error fetching services:', err));
   }, []);
 
   useEffect(() => {

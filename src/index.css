@@ -77,3 +77,35 @@ button {
 button:hover {
   border-color: #646cff;
 }
+html, body {
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+@media (max-width: 400px) {
+#rc-anchor-alert, .rc-anchor-alert {
+    color: red;
+    font-size: 8px;
+    margin: 2px;
+    position: absolute;
+    top: -1px;
+}
+.rc-anchor-logo-portrait {
+    margin: 10px 0 0 0px;
+    width: 45px;}
+}
+
+.recaptcha-wrapper {
+  max-width: 100%;
+  display: inline-block;
+  transform-origin: 0 0; /* scale from top-left */
+}
+
+/* Scale reCAPTCHA below 420px screen width */
+@media (max-width: 420px) {
+  .recaptcha-wrapper iframe {
+    transform: scale(0.8); 
+    transform-origin: 0 0;
+    width: 304px; 
+    height: 78px;
+  }
+}

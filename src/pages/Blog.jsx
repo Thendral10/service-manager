@@ -6,7 +6,7 @@ function Blog() {
   const [blogs, setBlogs] = useState([]);
 
   useEffect(() => {
-    fetch('/data/blogs.json')
+    fetch('http://localhost/service-manager/wp-json/wp/v2/posts?_embed')
       .then(res => res.json())
       .then(data => setBlogs(data));
   }, []);

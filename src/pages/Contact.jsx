@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import ReCAPTCHA from "react-google-recaptcha"; //  Import reCAPTCHA
+import React, { useState, useEffect, useRef } from "react";
+import ReCAPTCHA from "react-google-recaptcha";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -7,7 +7,9 @@ export default function Contact() {
   const [submissions, setSubmissions] = useState([]);
   const [submitted, setSubmitted] = useState(false);
 
-  // Load saved submissions from localStorage on mount
+  const recaptchaRef = useRef(null); 
+  const [showSubmissions, setShowSubmissions] = useState(false); 
+
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("contacts") || "[]");
     setSubmissions(saved);
@@ -37,6 +39,7 @@ export default function Contact() {
       localStorage.setItem("contacts", JSON.stringify(updated));
       setForm({ name: "", email: "", message: "" });
       setCaptchaToken(null);
+      recaptchaRef.current.reset(); //  Reset reCAPTCHA widget
       setSubmitted(true);
       setTimeout(() => setSubmitted(false), 3000);
     } else {
@@ -54,7 +57,6 @@ export default function Contact() {
         </div>
       )}
 
-      {/* Contact Form */}
       <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         <input
           type="text"
@@ -81,12 +83,14 @@ export default function Contact() {
           required
         />
 
-        {/*  Google reCAPTCHA v2 */}
+        {/* Google reCAPTCHA v2 localhost test publc key */}
+        <div className="recaptcha-wrapper">
         <ReCAPTCHA
-          sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" // Test key from Google
+          ref={recaptchaRef}
+          sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" // Google test key
           onChange={handleCaptchaChange}
         />
-
+         </div>
         <button
           type="submit"
           style={{
@@ -101,43 +105,50 @@ export default function Contact() {
         </button>
       </form>
 
-      {/* Submissions List */}
-      <h3 style={{ marginTop: "2rem" }}>Saved Submissions</h3>
-      {submissions.length === 0 ? (
-        <p>No submissions yet.</p>
-      ) : (
-        <ul>
-          {submissions.map((s, i) => (
-            <li key={i}>
-              <strong>{s.name}</strong> ({s.email}) — {s.message} <em>[{s.date}]</em>
-            </li>
-          ))}
-        </ul>
+      {/*  NEW Links */}
+      <div style={{ marginTop: "1rem" }}>
+        <a
+          href="#toggle"
+          onClick={(e) => {
+            e.preventDefault();
+            setShowSubmissions(!showSubmissions);
+          }}
+          style={{ color: "#007bff", marginRight: "1rem", cursor: "pointer" }}
+        >
+          {showSubmissions ? "Hide Submissions" : "Show Submissions"}
+        </a>
+
+        <a
+          href="#clear"
+          onClick={(e) => {
+            e.preventDefault();
+            localStorage.removeItem("contacts");
+            setSubmissions([]);
+            setShowSubmissions(false);
+          }}
+          style={{ color: "#dc3545", cursor: "pointer" }}
+        >
+          Clear Submissions
+        </a>
+      </div>
+
+      {/*  Conditional Submissions List */}
+      {showSubmissions && (
+        <div style={{ marginTop: "1rem", padding: "1rem", border: "1px solid #ddd", borderRadius: "6px" }}>
+          <h3>Saved Submissions</h3>
+          {submissions.length === 0 ? (
+            <p>No submissions yet.</p>
+          ) : (
+            <ul>
+              {submissions.map((s, i) => (
+                <li key={i}>
+                  <strong>{s.name}</strong> ({s.email}) — {s.message} <em>[{s.date}]</em>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
-
-      {/* Clear button for testing/demo */}
-      <button
-        onClick={() => {
-          localStorage.removeItem("contacts");
-          setSubmissions([]);
-        }}
-        style={{
-          marginTop: "1rem",
-          padding: "8px",
-          background: "#dc3545",
-          color: "#fff",
-          border: "none",
-          borderRadius: "4px",
-        }}
-      >
-        Clear All Submissions
-      </button>
-
-      {/*  Client Note (as comment): 
-          For production use, generate your own reCAPTCHA site + secret keys 
-          at https://www.google.com/recaptcha/admin/create
-          Never expose the secret key in frontend code!
-      */}
     </div>
   );
 }
